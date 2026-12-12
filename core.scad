@@ -226,7 +226,7 @@ module joinerNAngle(n)
   }
 }
 
-veryWideLinks = [-120, -30, 30, 120];
+veryWideLinks = [-100, 0, 100];
 
 module veryWideStrap(additionalPannels = 6)
 {
@@ -239,16 +239,16 @@ module veryWideStrap(additionalPannels = 6)
         rotate([0, 0, i == 0 ? 180:0]) male();
       difference()
       {
-        translate([0, 18, 0]) face(45, 300);
+        translate([0, 18, 0]) face(45, 250);
         if(i) for(l = veryWideLinks) translate([l, 0, 0]) female(true);
 
-        translate([-75, 0, 0]) cube([60, 100, 3], center = true);
-        translate([75, 0, 0]) cube([60, 100, 3], center = true);
+        translate([-50, 0, 0]) cube([60, 100, 3], center = true);
+        translate([50, 0, 0]) cube([60, 100, 3], center = true);
 
-        translate([0, 22, 0]) cube([80, 25, 9], center = true);
+        translate([0, 22, 0]) cube([35, 25, 9], center = true);
 
-        translate([125, 22, 0]) cube([35, 25, 9], center = true);
-        translate([-125, 22, 0]) cube([35, 25, 9], center = true);
+        translate([100, 22, 0]) cube([35, 25, 9], center = true);
+        translate([-100, 22, 0]) cube([35, 25, 9], center = true);
       }
     }
   }
@@ -256,27 +256,36 @@ module veryWideStrap(additionalPannels = 6)
   for(l = veryWideLinks) translate([l, additionalPannels * 50 + 50, 0]) male();
 }
 
+//veryWideStrap();
+
 module corsetHalf()
 {
-  dx = [0, 5, 15, 30, 50, 75, 85];
+  dx = [0, 15, 30, 45, 60, 75];
 
-  for(i = [0:1:6])
+  difference()
   {
-    translate([dx[i], 50 * i, 0]) union()
+    union()
     {
-
-      for(l = veryWideLinks) translate([l, i == 0 ?-14:0, 0])
-        rotate([0, 0, i == 0 ? 180:0]) male();
-
-      difference()
+      for(i = [0:1:5])
       {
-        translate([0, 18, 0]) face(45, 300);
-        if(i) for(l = veryWideLinks) translate([l, 0, 0]) female(true);
+        translate([dx[i], 50 * i, 0]) union()
+        {
+          for(l = veryWideLinks) translate([l, i == 0 ?-14:0, 0])
+            rotate([0, 0, i == 0 ? 180:0]) male();
+
+          difference()
+          {
+            translate([0, 18, 0]) face(45, 250);
+            if(i) for(l = veryWideLinks) translate([l, 0, 0]) female(true);
+            translate([-50, 0, 0]) rotate([0,0,-10])cube([60, 100, 3], center = true);
+            translate([50, 0, 0]) rotate([0,0,-10]) cube([60, 100, 3], center = true);
+          }
+        }
       }
     }
-  }
 
-  for(l = veryWideLinks) translate([l + dx[6], 6 * 50 + 50, 0]) male();
+  }
+  for(l = veryWideLinks) translate([l + dx[5], 5 * 50 + 50, 0]) male();
 }
 
 module veryWideJoiner(screwHoles = true)
@@ -285,7 +294,7 @@ module veryWideJoiner(screwHoles = true)
   fn2 = $preview ? 12 : 30;
   difference()
   {
-    translate([0, 18, 0]) face(45, 300);
+    translate([0, 18, 0]) face(45, 250);
     for(l = veryWideLinks) translate([l, 35, 0]) rotate([0, 0, 180])
     {
       female(true);
@@ -314,19 +323,21 @@ module veryWideJoiner(screwHoles = true)
         scale([3, 1, 1]) sphere(d = 6.1, $fn = fn2);
       }
     }
-    translate([-75, 0, 0]) cube([60, 100, 3], center = true);
-    translate([75, 0, 0]) cube([60, 100, 3], center = true);
+    translate([-50, 0, 0]) cube([60, 100, 3], center = true);
+    translate([50, 0, 0]) cube([60, 100, 3], center = true);
 
-    if(screwHoles) for(x = [120, 0, -120]) translate([x, 18, 0])
+    if(screwHoles) for(x = [100, 0, -100]) translate([x, 18, 0])
     {
       cylinder(d = 6.5, h = 15, center = true);
       translate([0, 0, 5]) cylinder(d = 16.5, h = 15, center = true);
     }
 
-    translate([144, 18, 0]) rotate([0, 0, 90]) female(false);
-    translate([-144, 18, 0]) rotate([0, 0, -90]) female(false);
+    translate([120, 18, 0]) rotate([0, 0, 90]) female(false);
+    translate([-120, 18, 0]) rotate([0, 0, -90]) female(false);
   }
 }
+
+//veryWideJoiner();
 
 module veryWideJoinerUp()
 {
@@ -336,8 +347,8 @@ module veryWideJoinerUp()
   {
     hull()
     {
-      translate([0, 18, 0]) face(45, 300);
-      translate([0, 0, 30]) face(10, 300);
+      translate([0, 18, 0]) face(45, 250);
+      translate([0, 0, 30]) face(10, 250);
     }
 
     for(l = veryWideLinks) translate([l, 0, 30]) rotate([-90, 0, 0])
@@ -355,14 +366,15 @@ module veryWideJoinerUp()
       }
     }
 
-    translate([-75, 20, 0]) cube([60, 50, 3], center = true);
-    translate([75, 20, 0]) cube([60, 50, 3], center = true);
-    translate([-75, 0, 20]) rotate([100, 0, 0])
+    translate([-50, 20, 0]) cube([60, 50, 3], center = true);
+    translate([50, 20, 0]) cube([60, 50, 3], center = true);
+    translate([-50, 0, 20]) rotate([100, 0, 0])
+    
       cube([60, 50, 3], center = true);
-    translate([75, 0, 20]) rotate([100, 0, 0]) cube([60, 50, 3], center = true)
+    translate([50, 0, 20]) rotate([100, 0, 0]) cube([60, 50, 3], center = true)
       ;
 
-    for(x = [120, 0, -120]) translate([x, 18, 0])
+    for(x = [100, 0, -100]) translate([x, 25, 0])
     {
       cylinder(d = 6.5, h = 15, center = true);
       translate([0, 0, 75]) cylinder(d = 16.5, h = 150, center = true);

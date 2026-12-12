@@ -49,6 +49,8 @@ TARGETS = [
     {"fileIn": "WideStrapJoiner.scad", "N": 1, "fileOut": "WideStrapJoinerScrewless.stl"},
     {"fileIn": "WideStrapJoinerUp.scad", "fileOut": "WideStrapRightAngleBase.stl"},
     {"fileIn": "upperChest.scad", "fileOut": "upperChest.stl"},
+    {"fileIn": "CuffPrintSetSmall.scad", "fileOut": "CuffPrintSetSmall.stl"},
+    {"fileIn": "CuffPrintSetLarge.scad", "fileOut": "CuffPrintSetLarge.stl"},
     *({"fileIn": "OvalCuff.scad", "X": n, "fileOut": f"cuff{n}.stl"} for n in [40, 43, 46, 49, 52, 55, 58, 61, 64, 67, 70, 75, 80, 85, 90, 95, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200]),
 ]
 
